@@ -1,0 +1,10 @@
+provider: claude-cli
+result: PASSED
+
+
+Running 1 test using 1 worker
+
+  ok 1 [ui] › tests\ui\02-ui-checkout-cancel.generated.spec.ts:6:3 › Checkout › TC-02: cancel checkout from Overview preserves cart (1.5s)
+
+  1 passed (1.9s)
+

@@ -1,0 +1,33 @@
+import { test, expect } from '../../src/fixtures';
+
+const PRODUCT = 'Sauce Labs Bike Light';
+
+test.describe('Checkout', () => {
+  test('TC-02: cancel checkout from Overview preserves cart', async ({ page, loggedIn, cartPage, checkoutPage }) => {
+    await loggedIn.addToCart(PRODUCT);
+    await expect(loggedIn.cartBadge).toHaveText('1');
+
+    await loggedIn.openCart();
+    await expect(page).toHaveURL(/cart\.html/);
+    await expect(cartPage.itemNames).toHaveText([PRODUCT]);
+
+    await cartPage.checkout();
+    await expect(page).toHaveURL(/checkout-step-one\.html/);
+    await checkoutPage.fillInfo({ firstName: 'Jane', lastName: 'Doe', postalCode: '12345' });
+
+    await expect(page).toHaveURL(/checkout-step-two\.html/);
+    await expect(checkoutPage.overviewItemNames).toHaveText([PRODUCT]);
+
+    // Overview Cancel is a one-off element, so it stays inline instead of going into CheckoutPage.
+    await page.getByTestId('cancel').click();
+
+    await expect(page).toHaveURL(/inventory\.html/);
+    await expect(loggedIn.title).toHaveText('Products');
+    await expect(loggedIn.cartBadge).toHaveText('1');
+    await expect(loggedIn.item(PRODUCT).getByRole('button', { name: 'Remove' })).toBeVisible();
+
+    await loggedIn.openCart();
+    await expect(page).toHaveURL(/cart\.html/);
+    await expect(cartPage.itemNames).toHaveText([PRODUCT]);
+  });
+});

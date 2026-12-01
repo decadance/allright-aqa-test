@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.env
+playwright-report-layout/
+*.log
+!bonus/runs/**/*.log
+tests/**/*.generated.spec.ts

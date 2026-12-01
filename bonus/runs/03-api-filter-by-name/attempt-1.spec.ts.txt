@@ -1,0 +1,23 @@
+import { test, expect } from '../../src/fixtures';
+import { buildBooking } from '../../src/data/booking';
+
+test.describe('TC-03: Filter bookings by guest name', () => {
+  test('GET /booking?firstname&lastname returns the created booking id', async ({ api, createdBookings }) => {
+    // A unique lastname too, so the filter cannot match other sandbox data by chance.
+    const booking = buildBooking({ lastname: `AllRight${Math.random().toString(36).slice(2, 8)}` });
+
+    const createRes = await api.create(booking);
+    expect(createRes.status()).toBe(200);
+    const { bookingid } = await createRes.json();
+    expect(typeof bookingid).toBe('number');
+    createdBookings.add(bookingid);
+
+    const listRes = await api.list({ firstname: booking.firstname, lastname: booking.lastname });
+    expect(listRes.status()).toBe(200);
+    expect(listRes.headers()['content-type']).toContain('application/json');
+
+    const body = await listRes.json();
+    expect(Array.isArray(body)).toBe(true);
+    expect(body).toContainEqual({ bookingid });
+  });
+});

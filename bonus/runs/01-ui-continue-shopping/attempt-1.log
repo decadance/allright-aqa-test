@@ -1,0 +1,10 @@
+provider: claude-cli
+result: PASSED
+
+
+Running 1 test using 1 worker
+
+  ok 1 [ui] › tests\ui\01-ui-continue-shopping.generated.spec.ts:6:3 › Cart › TC-01: continue shopping from cart preserves added items (1.5s)
+
+  1 passed (1.9s)
+

@@ -1,0 +1,10 @@
+provider: claude-cli
+result: PASSED
+
+
+Running 1 test using 1 worker
+
+  ok 1 [api] › tests\api\03-api-filter-by-name.generated.spec.ts:5:3 › TC-03: Filter bookings by guest name › GET /booking?firstname&lastname returns the created booking id (950ms)
+
+  1 passed (1.3s)
+

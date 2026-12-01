@@ -1,0 +1,22 @@
+import { test, expect } from '../../src/fixtures';
+
+const PRODUCT = 'Sauce Labs Backpack';
+
+test.describe('Cart', () => {
+  test('TC-01: continue shopping from cart preserves added items', async ({ page, loggedIn, cartPage }) => {
+    await loggedIn.addToCart(PRODUCT);
+    await expect(loggedIn.cartBadge).toHaveText('1');
+
+    await loggedIn.openCart();
+    await expect(page).toHaveURL(/cart\.html/);
+    await expect(cartPage.itemNames).toHaveText([PRODUCT]);
+
+    await cartPage.continueShoppingButton.click();
+
+    await expect(page).toHaveURL(/inventory\.html/);
+    await expect(loggedIn.title).toHaveText('Products');
+    await expect(loggedIn.cartBadge).toHaveText('1');
+    await expect(loggedIn.item(PRODUCT).getByRole('button', { name: 'Remove' })).toBeVisible();
+    await expect(loggedIn.item(PRODUCT).getByRole('button', { name: 'Add to cart' })).toHaveCount(0);
+  });
+});
